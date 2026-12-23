@@ -1,0 +1,13 @@
+iter	name	ret_60d_1x	h1_ret	h2_ret	long_leg	short_leg	sharpe_1x	max_dd_1x	mppm10_mean_1x	mppm10_med_1x	pos_win_pct_1x	worst_5d_1x	mppm10_mean_2x	mppm10_mean_4x	fills_per_wk	stop_days	lock_days	decision	note
+iter-01	ORB-30m L/S baseline	5.59	1.04	4.51	-3.43	9.32	1.548	4.59	0.1518	-0.1641	42.9	-1.5002	0.0951	-0.0183	50.0	0	0	KEEP	Pure 30m ORB breakout L/S, hold EOD, zero overnight
+iter-02	VWAP-Fade z=1.8 control	-17.84	-8.08	-10.61	-14.36	-4.11	-5.611	19.19	-1.0260	-0.5148	14.3	-4.5443	-1.1292	-1.3361	92.5	0	0	NOTE	Naive mean-reversion fade of 1.8s VWAP dislocations (falsified)
+iter-03	VWAP-Trend z=1.5 naive order	8.00	0.04	7.95	1.66	6.20	2.574	3.41	0.2866	-0.0092	48.2	-1.3128	0.2299	0.1166	50.0	0	0	KEEP	Follow sustained VWAP breakouts |z|>=1.5 (ticker-order baseline)
+iter-04	VWAP-Trend ranked |z| + 15-sym	9.58	-3.09	13.07	-0.41	10.01	2.537	5.50	0.3088	-0.0129	48.2	-2.0772	0.2521	0.1388	50.0	0	0	KEEP	Cross-sectional |z| ranking (removes ticker bias), drop MSTR/GLD
+iter-05	+ Wait 60m (skip open whipsaw)	9.98	1.19	8.69	-1.34	11.44	3.183	3.04	0.3360	0.1620	60.7	-1.5275	0.2793	0.1660	50.0	0	0	KEEP	Start entries at 10:30 ET (bar 4) after VWAP stabilizes
+iter-06	+ ORB-30m filter ablation	2.13	-2.58	4.84	-4.54	6.96	0.701	3.98	-0.0093	-0.1117	41.1	-1.9758	-0.0660	-0.1795	50.0	0	0	NOTE	Requiring close outside 30m OR hurts late entries (reverted)
+iter-07	+ VWAP-flip stop z=0.0	8.95	1.04	7.84	-0.20	9.13	2.815	2.69	0.3459	0.1404	58.9	-1.1243	0.2494	0.0562	85.3	0	0	NOTE	Cut reversed positions at session VWAP cross (DD drops sharply)
+iter-08	+ VWAP-flip hysteresis z=0.3	11.94	3.51	8.15	-0.39	12.36	3.626	1.57	0.4687	0.2756	71.4	-0.8284	0.3788	0.1990	79.7	0	0	KEEP	0.3s buffer across VWAP prevents noise whipsaw while cutting losers
+iter-09	+ VWAP-flip hysteresis z=0.5	13.30	4.12	8.82	-0.44	13.76	4.081	1.66	0.5244	0.3649	71.4	-0.8151	0.4400	0.2711	75.2	0	0	KEEP	0.5s buffer across VWAP cuts turnover & lifts MPPM10 across 1x/2x/4x
+iter-10	+ Candle confirm & DD stop -1.2%	13.01	4.40	8.24	-0.81	13.89	3.994	1.72	0.5145	0.3678	73.2	-0.8752	0.4301	0.2507	75.2	0	0	NOTE	Add safety daily equity stop -1.2% + candle direction check
+iter-11	+ Vol-parity sizing (MPPM-10)	9.12	2.56	6.39	-0.77	9.94	4.334	1.28	0.3773	0.2299	73.2	-0.6080	0.3106	0.1770	75.2	0	0	NOTE	Inverse prior-10d range sizing cuts left-tail DD for gamma=10
+iter-12	+ Profit-lock arm +1.4% keep 65%	10.94	4.12	6.55	-0.44	11.40	3.786	1.66	0.4402	0.3334	69.6	-0.8151	0.3558	0.1767	75.2	0	1	NOTE	Protect intraday winning days without capping trend winners early

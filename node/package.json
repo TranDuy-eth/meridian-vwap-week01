@@ -1,0 +1,14 @@
+{
+  "name": "session-flat-vwap-trend-bot",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node --no-warnings bot.mjs",
+    "dry-run": "DRY_RUN=1 ONCE=1 node --no-warnings bot.mjs",
+    "check": "node --check bot.mjs"
+  }
+}

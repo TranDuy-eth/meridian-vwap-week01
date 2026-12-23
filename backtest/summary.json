@@ -1,0 +1,112 @@
+{
+  "selectedIteration": "iter-09",
+  "selectedName": "+ VWAP-flip hysteresis z=0.5",
+  "selectedConfig": {
+    "mode": "vwap_trend_hybrid",
+    "zEntry": 1.5,
+    "startBar": 4,
+    "vwapCrossStopZ": 0.5,
+    "maxPos": 5,
+    "maxGross": 0.75,
+    "posFrac": 0.15,
+    "universe": [
+      "SPY",
+      "QQQ",
+      "IWM",
+      "NVDA",
+      "TSLA",
+      "META",
+      "AMZN",
+      "AMD",
+      "AVGO",
+      "PLTR",
+      "AAPL",
+      "MSFT",
+      "GOOGL",
+      "COIN",
+      "IBIT"
+    ]
+  },
+  "costStress": {
+    "1.5bp": {
+      "days": 60,
+      "windows": 56,
+      "totalRet": 0.13296676073824631,
+      "h1Ret": 0.041178662711949254,
+      "h2Ret": 0.08815787464105163,
+      "longRet": -0.004396805745467747,
+      "shortRet": 0.1376300600762932,
+      "sharpe": 4.081319639703716,
+      "maxDd": 0.01657654703012684,
+      "worst5dDd": 0.016576547030126867,
+      "meanMppm10": 0.524365906687693,
+      "medMppm10": 0.3648749024216341,
+      "meanMppm3": 0.5710104053595935,
+      "posWinPct": 71.42857142857143,
+      "worstMppm10": -0.8151489034804601,
+      "bestMppm10": 3.0572996086949846,
+      "fillsPerWeek": 75.16666666666667,
+      "stopDays": 0,
+      "lockDays": 0
+    },
+    "3bp": {
+      "days": 60,
+      "windows": 56,
+      "totalRet": 0.11022391935460485,
+      "h1Ret": 0.030234842729062184,
+      "h2Ret": 0.07764159520527847,
+      "longRet": -0.014204040240108018,
+      "shortRet": 0.12589718400386785,
+      "sharpe": 3.410777919963758,
+      "maxDd": 0.017513425657015726,
+      "worst5dDd": 0.01751342565701568,
+      "meanMppm10": 0.43997352978112936,
+      "medMppm10": 0.2795576788942773,
+      "meanMppm3": 0.48707538281612905,
+      "posWinPct": 66.07142857142857,
+      "worstMppm10": -0.90397643688105,
+      "bestMppm10": 2.9785996585548142,
+      "fillsPerWeek": 75.16666666666667,
+      "stopDays": 0,
+      "lockDays": 0
+    },
+    "6bp": {
+      "days": 60,
+      "windows": 56,
+      "totalRet": 0.06607546117499052,
+      "h1Ret": 0.008679268740528823,
+      "h2Ret": 0.0569023218908109,
+      "longRet": -0.03353579460743472,
+      "shortRet": 0.10278539611533022,
+      "sharpe": 2.090256985051469,
+      "maxDd": 0.02517258089774499,
+      "worst5dDd": 0.020292783953313465,
+      "meanMppm10": 0.2710666973101828,
+      "medMppm10": 0.10880038080693907,
+      "meanMppm3": 0.31910952421244637,
+      "posWinPct": 60.71428571428571,
+      "worstMppm10": -1.0817468489453443,
+      "bestMppm10": 2.821083548157877,
+      "fillsPerWeek": 75.16666666666667,
+      "stopDays": 0,
+      "lockDays": 0
+    }
+  },
+  "plateau": {
+    "total": 12,
+    "pass1x": 12,
+    "pass2x": 12,
+    "pass4x": 11
+  },
+  "loso": {
+    "total": 15,
+    "pass": 15,
+    "worstOmitted": "GOOGL",
+    "worstMppm10": 0.4721225041948662
+  },
+  "daily2yHoliday": {
+    "days": 11,
+    "avgGapBps": -19.52167155778519,
+    "avgOCBps": 2.609767010212433
+  }
+}
